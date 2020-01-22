@@ -26,8 +26,8 @@ Először egy 16Gb-os Class10-es microsd-kártyára flasheltem a Raspbian Buster
  `sudo make -j 4 // 4 magos processzor miatt //`
  `sudo make altinstall.`
  A `python3.8 –V` kiadásával leellenőriztem a verziószámot.
-Végül a Python függőségek installálása következett: 
 
+Végül a Python függőségek installálása következett: 
 `pip3.8 install tweepy` // twitter // 
 `pip3.8 install adafruit-circuitpython-tcs34725` // szenzor //
 `pip3.8 install board` // board, mátrix // 
