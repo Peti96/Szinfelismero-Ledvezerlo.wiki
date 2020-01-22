@@ -35,9 +35,9 @@ Végül a Python függőségek installálása következett:
 `pip3.8 install pygame`
 `pip3.8 install pigpio` //LED-szalag//
 A Twitter eléréshez felkerestem az erre a célra létrehozott fiókkal (pi_peti) a  [Twitter developer](https://developer.twitter.com) valamint a [Twitter developer app](https://developer.twitter.com/en/apps) weboldalakat, az utóbbin létrehoztam az appot, és innen a tokeneket kimásoltam.
-A program:
+### A program:
 A program megírásához Python programozási nyelvet használtam, ez volt a legmegfelelőbb az elképzelésem megvalósításához. A program úgy épül fel, hogy először importálom a szükséges kiegészítőket, majd a színszenzor elindítása és a LED importálása következik. Ezután a szenzorral beolvasott szín paramétereit változókban tárolja a program. Utána következik a színek kiírása lokálisan, valamint hexadecimális kóddá konvertálása, hogy a Tweetben vizuálisan is meg lehessen jeleníteni a színt, ne csak számokként lássuk azt. A következő lépés a twitter fiók authentikálása, ez az előkészületek pontban írt weblapokról kimentett tokenekkel tudtam megtenni. Az utolsó lépés a LED szalag színeinek beállítása. Ehhez program elején létrehozott változókat, valamint a LED által használt pineket kell felhasználni.
-A forráskód:
+### A forráskód:
 `import tweepy`
 `import time`
 `import board`
@@ -94,9 +94,9 @@ Egy shell script meghívja a python programot:
 `python3.8 Led_Controler.py`
 Az F12 billentyűre bebindeltem a script futását:
 `bind '"\e[24~":"./Led\n"'`
-A Feladat fizikai mevalósítása:
+### A Feladat fizikai mevalósítása:
 A Szín szenzor 4 portjához hozzáforrasztottam különböző színű jumper kábeleket. A 3V-os portot a Raspberry Pi első 3 Voltos portjához kötöttem hozzá, az SDA portot a GPIO2-es porthoz, a SCL-t a GPIO3-ashoz a földet pedig a kilences porthoz. Ezután következett a LED vezérlés összerakása. Ezt egy próbapanelen valósítottam meg. Először a MOSFET-eket csatlakoztattam, majd ezek SOURCE pinjét kivezettem egy kábellel a panelen található „Ground Bus”-hoz. Ezt követően a DRAIN portokat a LED szalag megfelelő színeihez vezettem, a színnek megfelelő színű kábellel, valamint a panel „SUPPLY BUS”-ából egy kábel a szalag áramellátását biztosítja, és egy csatlakozó tüskével a ledszalaghoz csatlakoztattam őket.. Ezutána GATE pineket a Raspberry pi megfelelő csatlakozóihoz vezettem. A piros színt vezérlő Mosfetet a GPIO17, a zöldet a GPIO22 a kéket pedig a GPIO24-hez. Utolsó lépésként az áramellátást biztosító 12v-os Adapter aljzatot a panel negatív valamint pozitív soraira kötöttem. 
-Debug:
+### Debug:
 A szenzor tesztelését egy olyan programmal teszteltem, amely valós időben mutatja a szenzor által látott színt. Erre a tárgytól való megfelelő távolság megállapításhoz, valamint a szenzor működésének ellenőrzése miatt volt szükség.
 
 `import busio`
@@ -105,7 +105,7 @@ A szenzor tesztelését egy olyan programmal teszteltem, amely valós időben mu
 `import pygame`
 `import sys`
 
-`# Cucc eletre keltese #`
+`# Szenzor eletre keltese #`
 `i2c = busio.I2C(board.SCL, board.SDA)`
 `sensor = adafruit_tcs34725.TCS34725(i2c)`
 
